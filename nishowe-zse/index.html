@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="NISHE//ZSE — sprawdź, jak niszową odpowiedź potrafisz znaleźć.">
+  <title>NISHE//ZSE — znajdź niszę</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">&gt;_</span><span>NISHE<span>//ZSE</span></span></div>
+      <div class="topbar-actions">
+        <div class="status"><i></i> <span id="system-status">SYSTEM ONLINE</span></div>
+        <button id="language-switch" class="language-switch" type="button" aria-label="Zmień język strony">
+          <span id="language-label">EN</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="intro-view" class="view hero">
+        <div id="intro-eyebrow" class="eyebrow">[ gra w szukanie niszy ]</div>
+        <h1 id="intro-title">Myśl poza<br><span class="slash">schematem.</span></h1>
+        <p id="intro-text" class="intro">Dostajesz kategorię. Podaj odpowiedź, która nie przyszłaby do głowy każdemu. Im bardziej niszowo, tym więcej punktów.</p>
+        <div id="prompt-example" class="prompt-example" aria-live="polite">
+          <span id="intro-example-prompt"></span>
+          <span><span id="intro-example-answer"></span> <b>→ <span id="intro-example-points"></span></b></span>
+        </div>
+        <button id="start-button" class="start-button" type="button">Rozpocznij Kodowanie <span class="arrow">↗</span></button>
+        <p id="rules-text" class="rules">7 LOSOWYCH PYTAŃ <span>·</span> 25 SEKUND NA ODPOWIEDŹ <span>·</span> MAX. 700 PKT</p>
+        <div class="feature-row">
+          <div id="feature-think" class="feature"><strong><b>01</b> / POMYŚL</strong>Masz 25 sekund</div>
+          <div id="feature-surprise" class="feature"><strong><b>02</b> / ZASKOCZ</strong>Znajdź swoją niszę</div>
+          <div id="feature-score" class="feature"><strong><b>03</b> / ZDOBĄDŹ</strong>Do 100 punktów</div>
+        </div>
+      </section>
+
+      <section id="game-view" class="view game-wrap hidden" aria-live="polite">
+        <div class="game-meta">
+          <div class="round-label">RUNDA <strong id="round-count">01 / 07</strong></div>
+          <div class="score-label">WYNIK <strong id="current-score">000</strong></div>
+        </div>
+        <div class="progress" aria-label="Postęp rundy"><div id="progress-fill" class="progress-fill"></div></div>
+        <div class="question-card">
+          <div class="question-head">
+            <div class="question-index">PROMPT <span id="question-number">#01</span> <span>— ODPOWIEDŹ W JEDNYM HAŚLE</span></div>
+            <div id="timer" class="timer" role="timer" aria-label="Pozostało 25 sekund"><div class="timer-inner" id="timer-value">25</div></div>
+          </div>
+          <h2 id="question-text"></h2>
+          <p id="answer-hint" class="question-hint">Wpisz odpowiedź, która jest poprawna — i jak najmniej oczywista.</p>
+          <div id="answer-suggestion" class="answer-suggestion hidden" role="status" aria-live="polite">
+            <span id="suggestion-text"></span>
+            <div class="suggestion-actions">
+              <button id="accept-suggestion" type="button">Tak</button>
+              <button id="reject-suggestion" type="button">Nie</button>
+            </div>
+          </div>
+          <form id="answer-form" class="answer-form">
+            <input id="answer-input" class="answer-input" type="text" maxlength="80" autocomplete="off" placeholder="Wpisz swoją odpowiedź..." aria-label="Twoja odpowiedź" required>
+            <button id="submit-button" class="submit-button" type="submit">ZATWIERDŹ ↵</button>
+          </form>
+          <p id="points-hint" class="points-hint">PUNKTACJA: <span>10 · 15 · 30 · 60 · 85 · 100</span></p>
+        </div>
+      </section>
+
+      <section id="feedback-view" class="view game-wrap hidden" aria-live="polite">
+        <div class="game-meta">
+          <div class="round-label">RUNDA <strong id="feedback-round">01 / 07</strong></div>
+          <div class="score-label">WYNIK <strong id="feedback-total">000</strong></div>
+        </div>
+        <div class="progress"><div id="feedback-progress" class="progress-fill"></div></div>
+        <div class="feedback-card">
+          <div class="feedback-content">
+            <div id="feedback-kicker" class="feedback-kicker">ODPOWIEDŹ ZAPISANA</div>
+            <div id="feedback-points" class="feedback-points">+30</div>
+            <p id="feedback-caption" class="feedback-caption"></p>
+            <p id="feedback-answer" class="feedback-answer"></p>
+            <div id="feedback-status" class="feedback-status">KOMPILOWANIE WYNIKU</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="final-view" class="view hidden">
+        <div class="final-card">
+          <div class="eyebrow">[ kompilacja zakończona ]</div>
+          <h2 id="final-title" style="margin:22px 0 0;font-size:clamp(28px,6vw,42px);letter-spacing:-.05em">Dobra robota, koderze.</h2>
+          <div id="final-score" class="final-score">000</div>
+          <div id="final-caption" class="final-caption">punktów za znalezienie własnej niszy</div>
+          <div id="final-detail" class="final-detail"></div>
+          <section class="summary-section">
+            <h3 id="summary-title">Podsumowanie rundy</h3>
+            <ol id="round-summary" class="round-summary"></ol>
+          </section>
+          <button id="restart-button" class="start-button" type="button">Zagraj ponownie <span class="arrow">↗</span></button>
+        </div>
+      </section>
+    </main>
+    <footer><span class="footer-dot">●</span> NISHE//ZSE <span id="footer-text">— TWOJA NISZA CZEKA</span></footer>
+  </div>
+    <script src="script.js"></script>
+</body>
+</html>
